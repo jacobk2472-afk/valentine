@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Maggie, Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+
+      /* Animated gradient background */
+      background: linear-gradient(-45deg, #1a1a1a, #330000, #660000, #000000);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      background: rgba(255,255,255,0.95);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      max-width: 400px;
+    }
+
+    h1 {
+      color: #b30000;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.2s;
+    }
+
+    #yesBtn {
+      background-color: #b30000;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: black;
+      color: white;
+      position: absolute;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #b30000;
+    }
+
+    /* Hidden image section */
+    .pov-section {
+      display: none;
+      position: fixed;
+      right: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: center;
+      z-index: 2;
+    }
+
+    .pov-section img {
+      width: 250px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .pov-text {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Maggie, will you be my Valentine? ❤️</h1>
+
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No</button>
+
+    <div id="message"></div>
+  </div>
+
+  <!-- POV Image Section -->
+  <div class="pov-section" id="povSection">
+    <img src="IMG_1705.jpeg" alt="Me and You Tomorrow">
+    <div class="pov-text">POV: Me and You Tomorrow ❤️</div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+    const container = document.querySelector(".container");
+    const povSection = document.getElementById("povSection");
+
+    yesBtn.addEventListener("click", () => {
+      message.textContent = "Dinner reservation at 7 ❤️ Be ready!";
+      povSection.style.display = "block";
+    });
+
+    noBtn.addEventListener("mouseover", () => {
+      const containerRect = container.getBoundingClientRect();
+
+      const maxX = containerRect.width - noBtn.offsetWidth;
+      const maxY = containerRect.height - noBtn.offsetHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    });
+
+    noBtn.style.left = "50%";
+    noBtn.style.top = "70%";
+  </script>
+
+</body>
+</html>
